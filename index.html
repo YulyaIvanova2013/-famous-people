@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Грамматика ОГЭ: Заполнение пропусков</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f7fa;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .instructions {
+            background-color: #e8f4fc;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .instructions h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .task-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .task-number {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .task-text {
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .input-field {
+            display: inline-block;
+            margin: 0 3px;
+        }
+        
+        /* Разные ширины для полей ввода в зависимости от задания */
+        .input-field input {
+            min-width: 100px;
+            padding: 8px 10px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 16px;
+            text-transform: uppercase;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        
+        /* Широкие поля для длинных слов */
+        .wide-input {
+            min-width: 160px !important;
+        }
+        
+        /* Средние поля */
+        .medium-input {
+            min-width: 130px !important;
+        }
+        
+        .input-field input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .feedback {
+            margin-top: 8px;
+            font-size: 0.9em;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .correct {
+            background-color: #e7f7ef;
+            color: #27ae60;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .incorrect {
+            background-color: #fdeded;
+            color: #e74c3c;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .check-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+        
+        .check-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .restart-button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .restart-button:hover {
+            background-color: #c0392b;
+        }
+        
+        .next-button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .next-button:hover {
+            background-color: #27ae60;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        .results h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .score {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .correct-answers {
+            color: #27ae60;
+        }
+        
+        .incorrect-answers {
+            color: #e74c3c;
+        }
+        
+        .explanation {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .task-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-button {
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .nav-button.active {
+            background-color: #3498db;
+        }
+        
+        .nav-button.locked {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .input-field input {
+                min-width: 80px;
+            }
+            
+            .wide-input {
+                min-width: 120px !important;
+            }
+            
+            .medium-input {
+                min-width: 100px !important;
+            }
+            
+            .task-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Грамматика ОГЭ: Заполнение пропусков</h1>
+        <p>Введите правильные формы слов в пропуски (заглавными буквами, без пробелов)</p>
+    </div>
+    
+    <div class="instructions">
+        <h3>Инструкция:</h3>
+        <ul>
+            <li>Для каждого пропуска введите правильную форму слова, указанного в скобках</li>
+            <li>Все буквы должны быть заглавными (например: WAS, LEAVES, BEST)</li>
+            <li>Не используйте пробелы в ответах</li>
+            <li>После ввода всех ответов нажмите кнопку "Проверить"</li>
+            <li>Правильные ответы будут выделены зеленым, неправильные - красным</li>
+            <li>Для неправильных ответов будет показано краткое объяснение</li>
+            <li>Переход к следующему заданию возможен только когда текущее выполнено без ошибок</li>
+        </ul>
+    </div>
+    
+    <div class="task-navigation">
+        <button class="nav-button active" onclick="showTask(41)" id="nav-41">Задание 41</button>
+        <button class="nav-button locked" onclick="showTask(42)" id="nav-42">Задание 42</button>
+        <button class="nav-button locked" onclick="showTask(43)" id="nav-43">Задание 43</button>
+        <button class="nav-button locked" onclick="showTask(44)" id="nav-44">Задание 44</button>
+        <button class="nav-button locked" onclick="showTask(45)" id="nav-45">Задание 45</button>
+    </div>
+    
+    <!-- Задание 41 -->
+    <div id="task-41" class="task-container">
+        <div class="task-number">Задание 41</div>
+        <div class="task-text">
+            <p><b>Veronica loved autumn.</b> It was her favourite season. There were many good things about it. She loved the smells, the changing <span class="input-field"><input type="text" id="input-41-1" maxlength="10"></span>, <b>LEAF</b> and the cool breezes.</p>
+            
+            <p>There <span class="input-field"><input type="text" id="input-41-2" maxlength="10"></span> also apple pies, apple doughnuts and pumpkin pies. <b>BE</b></p>
+            
+            <p>For Veronica, pumpkin pies were the <span class="input-field"><input type="text" id="input-41-3" maxlength="10"></span>, especially when <b>GOOD</b> her mother cooked them. Veronica had never tried to make a pie <span class="input-field"><input type="text" id="input-41-4" maxlength="10"></span>, <b>SHE</b> but she knew how, as she had seen how her mother made it many times.</p>
+            
+            <p>One day, on her way from school, Veronica <span class="input-field"><input type="text" id="input-41-5" maxlength="10"></span> a pumpkin and decided to cook it. <b>BUY</b> She tried to do everything the same way her mother usually did.</p>
+            
+            <p>Veronica was in the kitchen and <span class="input-field"><input type="text" id="input-41-6" maxlength="15" class="medium-input"></span> the door bell. <b>NOT/HEAR</b> Her mother had to use her key to enter the house.</p>
+            
+            <p>"Who <span class="input-field"><input type="text" id="input-41-7" maxlength="15" class="medium-input"></span> a pie?" her mother asked. <b>MAKE</b> "I can smell it. How soon is it going to be ready? I'm very hungry."</p>
+            
+            <p>When the pie was ready, Veronica put it on the table. The pie looked nice: it <span class="input-field"><input type="text" id="input-41-8" maxlength="15" class="medium-input"></span> with nuts and coloured sugar. <b>DECORATE</b></p>
+            
+            <p>Veronica's mother had a large piece. She smiled and said that she <span class="input-field"><input type="text" id="input-41-9" maxlength="10"></span> it very much. <b>LIKE</b></p>
+            
+            <div id="feedback-41-1" class="feedback"></div>
+            <div id="feedback-41-2" class="feedback"></div>
+            <div id="feedback-41-3" class="feedback"></div>
+            <div id="feedback-41-4" class="feedback"></div>
+            <div id="feedback-41-5" class="feedback"></div>
+            <div id="feedback-41-6" class="feedback"></div>
+            <div id="feedback-41-7" class="feedback"></div>
+            <div id="feedback-41-8" class="feedback"></div>
+            <div id="feedback-41-9" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(41)" id="check-41">Проверить задание 41</button>
+            <button class="restart-button" onclick="restartTask(41)" id="restart-41">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="showTask(42)" id="next-41">Перейти к заданию 42</button>
+        </div>
+    </div>
+    
+    <!-- Задание 42 -->
+    <div id="task-42" class="task-container" style="display:none">
+        <div class="task-number">Задание 42</div>
+        <div class="task-text">
+            <p><b>When I was at school, I spent two summers at my grandfather's.</b> They were the <span class="input-field"><input type="text" id="input-42-1" maxlength="10"></span> holidays I've ever had. <b>GOOD</b></p>
+            
+            <p>Grandpa lived alone in a country cottage near a small river. Grandpa's hobby was making birdhouses. He always said that he <span class="input-field"><input type="text" id="input-42-2" maxlength="10"></span> a hobby to fill his free time. <b>NEED</b></p>
+            
+            <p>Grandpa's workshop was full of all kinds of tools. There <span class="input-field"><input type="text" id="input-42-3" maxlength="10"></span> a big table, hammers, nails, paints, and what not. <b>BE</b></p>
+            
+            <p>And all the tools <span class="input-field"><input type="text" id="input-42-4" maxlength="15" class="medium-input"></span> carefully in their places. <b>KEEP</b></p>
+            
+            <p>That was Grandpa's number one rule. The <span class="input-field"><input type="text" id="input-42-5" maxlength="10"></span> rule was, <b>TWO</b> "Never buy a new tool if the old one still works."</p>
+            
+            <p>In the workshop, when he <span class="input-field"><input type="text" id="input-42-6" maxlength="15" class="medium-input"></span> the birdhouses, I asked him lots of questions about birds. <b>MAKE</b></p>
+            
+            <p>He <span class="input-field"><input type="text" id="input-42-7" maxlength="10"></span> a lot about them! <b>KNOW</b> He could tell one bird from another by their songs and footprints.</p>
+            
+            <p>I was surprised that Grandpa <span class="input-field"><input type="text" id="input-42-8" maxlength="15" class="medium-input"></span> the birdhouses in bright colours. <b>NOT/PAINT</b></p>
+            
+            <p>He explained to <span class="input-field"><input type="text" id="input-42-9" maxlength="10"></span> that birds prefer natural colours that make their houses more difficult to notice and, for that reason, safer. <b>I</b></p>
+            
+            <div id="feedback-42-1" class="feedback"></div>
+            <div id="feedback-42-2" class="feedback"></div>
+            <div id="feedback-42-3" class="feedback"></div>
+            <div id="feedback-42-4" class="feedback"></div>
+            <div id="feedback-42-5" class="feedback"></div>
+            <div id="feedback-42-6" class="feedback"></div>
+            <div id="feedback-42-7" class="feedback"></div>
+            <div id="feedback-42-8" class="feedback"></div>
+            <div id="feedback-42-9" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(42)" id="check-42">Проверить задание 42</button>
+            <button class="restart-button" onclick="restartTask(42)" id="restart-42">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="showTask(43)" id="next-42">Перейти к заданию 43</button>
+        </div>
+    </div>
+    
+    <!-- Задание 43 -->
+    <div id="task-43" class="task-container" style="display:none">
+        <div class="task-number">Задание 43</div>
+        <div class="task-text">
+            <p><b>One day his mother said:</b> "We're going to a different place today, Tim. It's an animal shelter. I'm sure you <span class="input-field"><input type="text" id="input-43-1" maxlength="15" class="medium-input"></span> it." <b>LIKE</b></p>
+            
+            <p>The place was much <span class="input-field"><input type="text" id="input-43-2" maxlength="10"></span> than a zoo, but clean and well kept. <b>SMALL</b></p>
+            
+            <p>There were volunteers in special uniforms. One of them showed Tim and his mum round the shelter. Lots of animals <span class="input-field"><input type="text" id="input-43-3" maxlength="15" class="medium-input"></span> there. <b>KEEP</b></p>
+            
+            <p>Cats and dogs made up most of the population, but there were also horses, monkeys, <span class="input-field"><input type="text" id="input-43-4" maxlength="10"></span> and other animals. <b>FOX</b></p>
+            
+            <p>Each of the animals had its own story written on a sign next to its cage or enclosure. All the stories were sad — the animals had either been abandoned by <span class="input-field"><input type="text" id="input-43-5" maxlength="10"></span> owners or saved by the animal police from cruel treatment. <b>THEY</b></p>
+            
+            <p>'If people <span class="input-field"><input type="text" id="input-43-6" maxlength="10"></span> more responsible for their pets, we wouldn't have so much work here," the volunteer remarked. <b>BE</b></p>
+            
+            <p>"But unfortunately some people <span class="input-field"><input type="text" id="input-43-7" maxlength="20" class="wide-input"></span> that animals are not toys." <b>NOT/UNDERSTAND</b></p>
+            
+            <p>Tim's mother thanked the volunteer and <span class="input-field"><input type="text" id="input-43-8" maxlength="10"></span> a donation. <b>MAKE</b></p>
+            
+            <p>Shelters always needed money to pay for the animals' food and medical care. On the way home Tim told his mother that he <span class="input-field"><input type="text" id="input-43-9" maxlength="10"></span> to go to the shelter again, not only to watch but also to help the volunteers. <b>WANT</b></p>
+            
+            <div id="feedback-43-1" class="feedback"></div>
+            <div id="feedback-43-2" class="feedback"></div>
+            <div id="feedback-43-3" class="feedback"></div>
+            <div id="feedback-43-4" class="feedback"></div>
+            <div id="feedback-43-5" class="feedback"></div>
+            <div id="feedback-43-6" class="feedback"></div>
+            <div id="feedback-43-7" class="feedback"></div>
+            <div id="feedback-43-8" class="feedback"></div>
+            <div id="feedback-43-9" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(43)" id="check-43">Проверить задание 43</button>
+            <button class="restart-button" onclick="restartTask(43)" id="restart-43">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="showTask(44)" id="next-43">Перейти к заданию 44</button>
+        </div>
+    </div>
+    
+    <!-- Задание 44 -->
+    <div id="task-44" class="task-container" style="display:none">
+        <div class="task-number">Задание 44</div>
+        <div class="task-text">
+            <p><b>July 17th was coming.</b> It would be Mark's <span class="input-field"><input type="text" id="input-44-1" maxlength="15" class="medium-input"></span> birthday. <b>THIRTEEN</b></p>
+            
+            <p>His Mum asked him what he <span class="input-field"><input type="text" id="input-44-2" maxlength="10"></span> as a gift. <b>WANT</b> Mark answered at once that his dream was to have a telescope to watch the stars.</p>
+            
+            <p>Mum <span class="input-field"><input type="text" id="input-44-3" maxlength="10"></span> her head doubtfully. <b>SHAKE</b> She knew that Mark enjoyed learning about space but a telescope was a <span class="input-field"><input type="text" id="input-44-4" maxlength="20" class="wide-input"></span> present than they had planned. <b>EXPENSIVE</b></p>
+            
+            <p>After dinner the parents had a discussion about the present. "I think we should give Mark the telescope," Dad said.</p>
+            
+            <p>"But we <span class="input-field"><input type="text" id="input-44-5" maxlength="15" class="medium-input"></span> all our savings already," Mum responded. <b>SPEND</b> "We bought some new furniture and paid for our holidays. I wish we <span class="input-field"><input type="text" id="input-44-6" maxlength="10"></span> buy him this present but we really can't." <b>CAN</b></p>
+            
+            <p>"I think, we can," Dad smiled. "Look, I've got an old friend, Nick, whose father was interested in astronomy. His father died many years ago, and Nick keeps all his things in the attic. I think he <span class="input-field"><input type="text" id="input-44-7" maxlength="15" class="medium-input"></span> to sell us his telescope at half price." <b>AGREE</b></p>
+            
+            <p>Nick <span class="input-field"><input type="text" id="input-44-8" maxlength="15" class="medium-input"></span> roses in the garden when Mum and Dad arrived at his house. <b>PLANT</b></p>
+            
+            <p>"Yes, sure," he said. "There are lots of <span class="input-field"><input type="text" id="input-44-9" maxlength="10"></span> in the attic. You can take whatever you want for Mark for free. I'm glad he's taking up my father's hobby." <b>BOX</b></p>
+            
+            <div id="feedback-44-1" class="feedback"></div>
+            <div id="feedback-44-2" class="feedback"></div>
+            <div id="feedback-44-3" class="feedback"></div>
+            <div id="feedback-44-4" class="feedback"></div>
+            <div id="feedback-44-5" class="feedback"></div>
+            <div id="feedback-44-6" class="feedback"></div>
+            <div id="feedback-44-7" class="feedback"></div>
+            <div id="feedback-44-8" class="feedback"></div>
+            <div id="feedback-44-9" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(44)" id="check-44">Проверить задание 44</button>
+            <button class="restart-button" onclick="restartTask(44)" id="restart-44">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="showTask(45)" id="next-44">Перейти к заданию 45</button>
+        </div>
+    </div>
+    
+    <!-- Задание 45 -->
+    <div id="task-45" class="task-container" style="display:none">
+        <div class="task-number">Задание 45</div>
+        <div class="task-text">
+            <p><b>Bella was a good student.</b> She <span class="input-field"><input type="text" id="input-45-1" maxlength="10"></span> learning but she always started to feel very nervous when she had to write tests. <b>ENJOY</b></p>
+            
+            <p>That Monday <span class="input-field"><input type="text" id="input-45-2" maxlength="15" class="medium-input"></span> a lucky day for her and she realised it as soon as she came into the classroom. <b>NOT/BE</b></p>
+            
+            <p>"Oh, no! I <span class="input-field"><input type="text" id="input-45-3" maxlength="15" class="medium-input"></span> all my pens at home." She turned to Jenny: "Have you got a spare pen?" <b>LEAVE</b></p>
+            
+            <p>"Let <span class="input-field"><input type="text" id="input-45-4" maxlength="10"></span> see," Jenny opened her bag and pulled out a pen. <b>I</b> "I've got this one. But it's green."</p>
+            
+            <p>"Give it to me anyway," Bella said. "If I don't find a proper pen, I <span class="input-field"><input type="text" id="input-45-5" maxlength="15" class="medium-input"></span> in green ink. I hope it won't affect my grades." <b>WRITE</b></p>
+            
+            <p>When the teacher handed out the tests, Bella felt even <span class="input-field"><input type="text" id="input-45-6" maxlength="10"></span> than she had felt before. <b>BAD</b></p>
+            
+            <p>The test was really long — the tasks <span class="input-field"><input type="text" id="input-45-7" maxlength="15" class="medium-input"></span> on both sides of the page! <b>PRINT</b></p>
+            
+            <p>Bella did the first task quickly, but the <span class="input-field"><input type="text" id="input-45-8" maxlength="10"></span> one was a real problem. <b>TWO</b></p>
+            
+            <p>Bella got panicky. Time ticked on but she <span class="input-field"><input type="text" id="input-45-9" maxlength="15" class="medium-input"></span> concentrate on the tasks. <b>NOT/CAN</b></p>
+            
+            <div id="feedback-45-1" class="feedback"></div>
+            <div id="feedback-45-2" class="feedback"></div>
+            <div id="feedback-45-3" class="feedback"></div>
+            <div id="feedback-45-4" class="feedback"></div>
+            <div id="feedback-45-5" class="feedback"></div>
+            <div id="feedback-45-6" class="feedback"></div>
+            <div id="feedback-45-7" class="feedback"></div>
+            <div id="feedback-45-8" class="feedback"></div>
+            <div id="feedback-45-9" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(45)" id="check-45">Проверить задание 45</button>
+            <button class="restart-button" onclick="restartTask(45)" id="restart-45">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="finishAllTasks()" id="next-45">Завершить все задания</button>
+        </div>
+    </div>
+    
+    <div id="results" class="results">
+        <h3>Результаты проверки</h3>
+        <div class="score">Правильных ответов: <span id="correct-count" class="correct-answers">0</span> из <span id="total-count">0</span></div>
+        <div id="detailed-results"></div>
+    </div>
+
+    <script>
+        // Правильные ответы из файла с ключами
+        const correctAnswers = {
+            41: ["LEAVES", "WERE", "BEST", "HERSELF", "BOUGHT", "DIDNOTHEAR", "ISMAKING", "WASDECORATED", "LIKED"],
+            42: ["BEST", "NEEDED", "WAS", "WEREKEPT", "SECOND", "WASMAKING", "KNEW", "DIDNOTPAINT", "ME"],
+            43: ["WILLLIKE", "SMALLER", "WEREKEPT", "FOXES", "THEIR", "WERE", "DONOTUNDERSTAND", "MADE", "WANTED"],
+            44: ["THIRTEENTH", "WANTED", "SHOOK", "MOREEXPENSIVE", "HAVESPENT", "COULD", "WILLAGREE", "WASPLANTING", "BOXES"],
+            45: ["ENJOYED", "WASNOT", "HAVELEFT", "ME", "WILLWRITE", "WORSE", "WEREPRINTED", "SECOND", "COULDNOT"]
+        };
+        
+        // Объяснения для правильных ответов
+        const explanations = {
+            41: [
+                "LEAVES - множественное число от 'leaf' (лист), так как речь о многих листьях",
+                "WERE - форма множественного числа для 'there is/are' в прошедшем времени",
+                "BEST - превосходная степень прилагательного 'good' (самый лучший)",
+                "HERSELF - возвратное местоимение 'себя' для женского рода",
+                "BOUGHT - неправильная форма прошедшего времени глагола 'buy' (купила)",
+                "DIDNOTHEAR - отрицательная форма прошедшего времени (не слышала)",
+                "ISMAKING - настоящее продолженное время (кто сейчас делает пирог?)",
+                "WASDECORATED - страдательный залог в прошедшем времени (был украшен)",
+                "LIKED - прошедшее время глагола 'like' (ей понравилось)"
+            ],
+            42: [
+                "BEST - превосходная степень (самые лучшие каникулы)",
+                "NEEDED - прошедшее время (ему нужно было хобби)",
+                "WAS - единственное число прошедшего времени для 'there is/are'",
+                "WEREKEPT - страдательный залог в прошедшем времени (хранились)",
+                "SECOND - порядковое числительное 'второй'",
+                "WASMAKING - прошедшее продолженное время (когда он делал)",
+                "KNEW - прошедшее время глагола 'know' (знал)",
+                "DIDNOTPAINT - отрицательная форма прошедшего времени (не красил)",
+                "ME - объектное местоимение после предлога 'to' (мне)"
+            ],
+            43: [
+                "WILLLIKE - будущее время после 'I'm sure' (тебе понравится)",
+                "SMALLER - сравнительная степень прилагательного (меньше, чем зоопарк)",
+                "WEREKEPT - страдательный залог в прошедшем времени (содержались)",
+                "FOXES - множественное число от 'fox' (лисы)",
+                "THEIR - притяжательное местоимение 'их' (их владельцы)",
+                "WERE - сослагательное наклонение во втором условии (if people were)",
+                "DONOTUNDERSTAND - настоящее время с отрицанием (не понимают)",
+                "MADE - прошедшее время глагола 'make' (сделала пожертвование)",
+                "WANTED - прошедшее время (захотел пойти снова)"
+            ],
+            44: [
+                "THIRTEENTH - порядковое числительное 'тринадцатый'",
+                "WANTED - прошедшее время в косвенной речи (что он хочет)",
+                "SHOOK - неправильная форма прошедшего времени глагола 'shake' (покачала)",
+                "MOREEXPENSIVE - сравнительная степень (более дорогой)",
+                "HAVESPENT - Present Perfect (уже потратили)",
+                "COULD - модальный глагол в сослагательном наклонении (могли бы)",
+                "WILLAGREE - будущее время (согласится)",
+                "WASPLANTING - прошедшее продолженное время (сажал розы, когда...)",
+                "BOXES - множественное число от 'box' (коробки)"
+            ],
+            45: [
+                "ENJOYED - прошедшее время (она наслаждалась учёбой)",
+                "WASNOT - отрицательная форма прошедшего времени (не был)",
+                "HAVELEFT - Present Perfect (я оставила - действие влияет на настоящее)",
+                "ME - объектное местоимение (дай мне посмотреть)",
+                "WILLWRITE - будущее время в первом условии (буду писать)",
+                "WORSE - сравнительная степень от 'bad' (хуже)",
+                "WEREPRINTED - страдательный залог в прошедшем времени (были напечатаны)",
+                "SECOND - порядковое числительное 'второй'",
+                "COULDNOT - прошедшее время модального глагола с отрицанием (не могла)"
+            ]
+        };
+        
+        // Статус выполнения заданий
+        const taskStatus = {
+            41: false,
+            42: false,
+            43: false,
+            44: false,
+            45: false
+        };
+        
+        // Показать выбранное задание
+        function showTask(taskNumber) {
+            // Проверка, можно ли перейти к этому заданию
+            if (taskNumber > 41 && !taskStatus[taskNumber - 1]) {
+                alert("Сначала выполните предыдущее задание без ошибок!");
+                return;
+            }
+            
+            // Скрыть все задания
+            for (let i = 41; i <= 45; i++) {
+                document.getElementById(`task-${i}`).style.display = 'none';
+            }
+            
+            // Показать выбранное задание
+            document.getElementById(`task-${taskNumber}`).style.display = 'block';
+            
+            // Обновить активную кнопку навигации
+            document.querySelectorAll('.nav-button').forEach(button => {
+                button.classList.remove('active');
+                if (button.textContent.includes(taskNumber)) {
+                    button.classList.add('active');
+                }
+            });
+            
+            // Скрыть результаты
+            document.getElementById('results').style.display = 'none';
+        }
+        
+        // Проверка задания
+        function checkTask(taskNumber) {
+            let correctCount = 0;
+            let totalCount = correctAnswers[taskNumber].length;
+            let allCorrect = true;
+            
+            // Проверить каждый ответ
+            for (let i = 1; i <= totalCount; i++) {
+                const inputId = `input-${taskNumber}-${i}`;
+                const feedbackId = `feedback-${taskNumber}-${i}`;
+                const userAnswer = document.getElementById(inputId).value.trim().toUpperCase();
+                const correctAnswer = correctAnswers[taskNumber][i-1];
+                
+                // Получить элемент обратной связи
+                const feedbackElement = document.getElementById(feedbackId);
+                
+                if (userAnswer === correctAnswer) {
+                    // Правильный ответ
+                    document.getElementById(inputId).style.borderColor = "#2ecc71";
+                    feedbackElement.textContent = `✓ Правильно! ${explanations[taskNumber][i-1]}`;
+                    feedbackElement.className = "feedback correct";
+                    feedbackElement.style.display = "block";
+                    correctCount++;
+                } else {
+                    // Неправильный ответ
+                    document.getElementById(inputId).style.borderColor = "#e74c3c";
+                    feedbackElement.textContent = `✗ Неправильно. Правильный ответ: ${correctAnswer}. ${explanations[taskNumber][i-1]}`;
+                    feedbackElement.className = "feedback incorrect";
+                    feedbackElement.style.display = "block";
+                    allCorrect = false;
+                }
+            }
+            
+            // Показать/скрыть кнопки в зависимости от результата
+            const checkButton = document.getElementById(`check-${taskNumber}`);
+            const restartButton = document.getElementById(`restart-${taskNumber}`);
+            const nextButton = document.getElementById(`next-${taskNumber}`);
+            
+            checkButton.style.display = "none";
+            
+            if (allCorrect) {
+                // Все ответы правильные
+                taskStatus[taskNumber] = true;
+                restartButton.style.display = "none";
+                nextButton.style.display = "inline-block";
+                
+                // Разблокировать следующее задание в навигации
+                if (taskNumber < 45) {
+                    const nextNavButton = document.getElementById(`nav-${taskNumber + 1}`);
+                    nextNavButton.classList.remove('locked');
+                }
+            } else {
+                // Есть ошибки
+                restartButton.style.display = "inline-block";
+                nextButton.style.display = "none";
+            }
+            
+            // Показать общие результаты
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('total-count').textContent = totalCount;
+            document.getElementById('results').style.display = "block";
+            
+            // Прокрутить к результатам
+            document.getElementById('results').scrollIntoView({behavior: 'smooth'});
+        }
+        
+        // Перезапуск задания
+        function restartTask(taskNumber) {
+            // Очистить все поля ввода
+            for (let i = 1; i <= correctAnswers[taskNumber].length; i++) {
+                const inputId = `input-${taskNumber}-${i}`;
+                const feedbackId = `feedback-${taskNumber}-${i}`;
+                
+                document.getElementById(inputId).value = "";
+                document.getElementById(inputId).style.borderColor = "#bdc3c7";
+                document.getElementById(feedbackId).style.display = "none";
+            }
+            
+            // Показать кнопку проверки, скрыть остальные
+            document.getElementById(`check-${taskNumber}`).style.display = "inline-block";
+            document.getElementById(`restart-${taskNumber}`).style.display = "none";
+            document.getElementById(`next-${taskNumber}`).style.display = "none";
+            
+            // Скрыть результаты
+            document.getElementById('results').style.display = "none";
+        }
+        
+        // Завершение всех заданий
+        function finishAllTasks() {
+            // Проверить, все ли задания выполнены
+            let allCompleted = true;
+            for (let i = 41; i <= 45; i++) {
+                if (!taskStatus[i]) {
+                    allCompleted = false;
+                    break;
+                }
+            }
+            
+            if (allCompleted) {
+                alert("Поздравляем! Вы успешно выполнили все задания! 🎉");
+                
+                // Показать финальные результаты
+                let totalCorrect = 0;
+                let totalQuestions = 0;
+                
+                for (let i = 41; i <= 45; i++) {
+                    totalQuestions += correctAnswers[i].length;
+                }
+                
+                // Подсчитать правильные ответы (упрощенная версия)
+                // В реальном приложении нужно было бы хранить результаты каждой проверки
+                document.getElementById('correct-count').textContent = totalQuestions;
+                document.getElementById('total-count').textContent = totalQuestions;
+                document.getElementById('detailed-results').innerHTML = 
+                    "<div class='correct-answers'>Вы выполнили все 5 заданий без ошибок! Отличный результат!</div>";
+                document.getElementById('results').style.display = "block";
+            } else {
+                alert("Выполните все задания без ошибок, чтобы завершить!");
+            }
+        }
+        
+        // Инициализация: показать первое задание
+        document.addEventListener('DOMContentLoaded', function() {
+            showTask(41);
+            
+            // Добавить обработчики для полей ввода (очистка цвета границы при фокусе)
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = "#3498db";
+                });
+                
+                // Автоматическая проверка при нажатии Enter
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const taskNumber = this.id.split('-')[1];
+                        checkTask(parseInt(taskNumber));
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
